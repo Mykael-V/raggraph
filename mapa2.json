@@ -1,0 +1,324 @@
+{
+    "description": "Mapa de esquema para banco Neo4j - Sistema Jurídico Criminal",
+    "nodes": [
+        {
+            "label": "Juiz",
+            "properties": [
+                {
+                    "name": "id",
+                    "type": "integer",
+                    "constraint": "unique"
+                },
+                {
+                    "name": "nome",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "name": "vari",
+                    "type": "string"
+                },
+                {
+                    "name": "forum",
+                    "type": "string"
+                },
+                {
+                    "name": "email",
+                    "type": "string"
+                },
+                {
+                    "name": "odata_inicio_mandato",
+                    "type": "date"
+                }
+            ]
+        },
+        {
+            "label": "Decisao",
+            "properties": [
+                {
+                    "name": "id",
+                    "type": "integer",
+                    "constraint": "unique"
+                },
+                {
+                    "name": "tipo",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "name": "texto",
+                    "type": "string"
+                },
+                {
+                    "name": "data",
+                    "type": "date"
+                },
+                {
+                    "name": "numero_processo",
+                    "type": "string"
+                },
+                {
+                    "name": "fundamentacao",
+                    "type": "string"
+                }
+            ]
+        },
+        {
+            "label": "Denuncia",
+            "properties": [
+                {
+                    "name": "id",
+                    "type": "integer",
+                    "constraint": "unique"
+                },
+                {
+                    "name": "numero_processo",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "name": "data_apresentacao",
+                    "type": "date"
+                },
+                {
+                    "name": "promotor",
+                    "type": "string"
+                },
+                {
+                    "name": "acusado_nome",
+                    "type": "string"
+                },
+                {
+                    "name": "texto",
+                    "type": "string"
+                },
+                {
+                    "name": "status",
+                    "type": "string"
+                }
+            ]
+        },
+        {
+            "label": "Sentenca",
+            "properties": [
+                {
+                    "name": "id",
+                    "type": "integer",
+                    "constraint": "unique"
+                },
+                {
+                    "name": "numero_processo",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "name": "data",
+                    "type": "date"
+                },
+                {
+                    "name": "tipo",
+                    "type": "string"
+                },
+                {
+                    "name": "texto",
+                    "type": "string"
+                },
+                {
+                    "name": "condenacao",
+                    "type": "boolean"
+                },
+                {
+                    "name": "pena",
+                    "type": "string"
+                },
+                {
+                    "name": "fundamentacao",
+                    "type": "string"
+                }
+            ]
+        },
+        {
+            "label": "Crime",
+            "properties": [
+                {
+                    "name": "id",
+                    "type": "integer",
+                    "constraint": "unique"
+                },
+                {
+                    "name": "nome",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "name": "codigo_penal",
+                    "type": "string"
+                },
+                {
+                    "name": "Descricao",
+                    "type": "string"
+                },
+                {
+                    "name": "pena_minima",
+                    "type": "string"
+                },
+                {
+                    "name": "pena_maxima",
+                    "type": "string"
+                },
+                {
+                    "name": "tipo",
+                    "type": "string"
+                }
+            ]
+        }
+    ],
+    "relationships": [
+        {
+            "type": "PROFERIU",
+            "from": "Juiz",
+            "to": "Decisao",
+            "properties": [
+                {
+                    "name": "data",
+                    "type": "date"
+                }
+            ]
+        },
+        {
+            "type": "PROFERIU",
+            "from": "Juiz",
+            "to": "Sentenca",
+            "properties": [
+                {
+                    "name": "data",
+                    "type": "date"
+                }
+            ]
+        },
+        {
+            "type": "DADO_POR",
+            "from": "Decisao",
+            "to": "Denuncia",
+            "properties": [
+                {
+                    "name": "data",
+                    "type": "date"
+                },
+                {
+                    "name": "resultado",
+                    "type": "string"
+                }
+            ]
+        },
+        {
+            "type": "RESULTADO_EM",
+            "from": "Denuncia",
+            "to": "Sentenca",
+            "properties": [
+                {
+                    "name": "tempo_processo_dias",
+                    "type": "integer"
+                }
+            ]
+        },
+        {
+            "type": "CONFIGURA",
+            "from": "Denuncia",
+            "to": "Crime",
+            "properties": [
+                {
+                    "name": "qualificacao",
+                    "type": "string"
+                },
+                {
+                    "name": "circunstancias",
+                    "type": "string"
+                }
+            ]
+        },
+        {
+            "type": "ESTALECEU",
+            "from": "Sentenca",
+            "to": "Crime",
+            "properties": [
+                {
+                    "name": "enquadramento",
+                    "type": "string"
+                },
+                {
+                    "name": "agravantes",
+                    "type": "string"
+                },
+                {
+                    "name": "atenuantes",
+                    "type": "string"
+                }
+            ]
+        },
+        {
+            "type": "COMPREENDIDO_EM",
+            "from": "Decisao",
+            "to": "Crime",
+            "properties": [
+                {
+                    "name": "motivo",
+                    "type": "string"
+                }
+            ]
+        }
+    ],
+    "indexes": [
+        {
+            "label": "Juiz",
+            "property": "nome"
+        },
+        {
+            "label": "Decisao",
+            "property": "numero_processo"
+        },
+        {
+            "label": "Denuncia",
+            "property": "numero_processo"
+        },
+        {
+            "label": "Sentenca",
+            "property": "numero_processo"
+        },
+        {
+            "label": "Crime",
+            "property": "nome"
+        },
+        {
+            "label": "Crime",
+            "property": "codigo_penal"
+        }
+    ],
+    "constraints": [
+        {
+            "label": "Juiz",
+            "property": "id",
+            "type": "unique"
+        },
+        {
+            "label": "Decisao",
+            "property": "id",
+            "type": "unique"
+        },
+        {
+            "label": "Denuncia",
+            "property": "id",
+            "type": "unique"
+        },
+        {
+            "label": "Sentenca",
+            "property": "id",
+            "type": "unique"
+        },
+        {
+            "label": "Crime",
+            "property": "id",
+            "type": "unique"
+        }
+    ]
+}

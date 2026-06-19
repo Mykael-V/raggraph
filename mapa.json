@@ -1,0 +1,235 @@
+{
+    "nodes": [
+        {
+            "label": "Processo",
+            "key": [
+                "numero"
+            ],
+            "description": "Processo judicial cível",
+            "properties": {
+                "numero": "string",
+                "tipo_acao": "string",
+                "assunto": "string",
+                "valor_causa": "float",
+                "comarca": "string",
+                "vara": "string",
+                "tribunal": "string",
+                "data_ajuizamento": "date"
+            }
+        },
+        {
+            "label": "Pessoa",
+            "key": [
+                "documento"
+            ],
+            "description": "Pessoa física, jurídica ou advogado",
+            "properties": {
+                "nome": "string",
+                "tipo": "enum[FISICA,JURIDICA,ADVOGADO,OUTRO]",
+                "documento": "string",
+                "oab": "string",
+                "endereco": "string",
+                "cidade": "string",
+                "uf": "string"
+            }
+        },
+        {
+            "label": "Contrato",
+            "key": [
+                "id"
+            ],
+            "description": "Contrato ou relação jurídica de fundo",
+            "properties": {
+                "id": "string",
+                "tipo": "string",
+                "valor_total": "float",
+                "parcelas": "int",
+                "juros_mora": "float",
+                "indice_correcao": "string",
+                "data_inicio": "date",
+                "data_fim": "date"
+            }
+        },
+        {
+            "label": "Servico",
+            "key": [
+                "id"
+            ],
+            "description": "Objeto do contrato (serviço ou produto)",
+            "properties": {
+                "id": "string",
+                "descricao": "string",
+                "area": "string",
+                "setor_cliente": "string"
+            }
+        },
+        {
+            "label": "Peticao",
+            "key": [
+                "id"
+            ],
+            "description": "Peça processual (inicial, contestação, etc.)",
+            "properties": {
+                "id": "string",
+                "tipo": "enum[INICIAL,CONTESTACAO,REPLICA,RECURSO,OUTRA]",
+                "data": "date",
+                "resumo": "string",
+                "fonte": "string"
+            }
+        },
+        {
+            "label": "ArtigoDeLei",
+            "key": [
+                "codigo",
+                "artigo"
+            ],
+            "description": "Dispositivo legal citado",
+            "properties": {
+                "codigo": "string",
+                "artigo": "string",
+                "paragrafo": "string",
+                "inciso": "string",
+                "descricao": "string"
+            }
+        },
+        {
+            "label": "Decisao",
+            "key": [
+                "id"
+            ],
+            "description": "Decisão judicial (sentença, despacho, etc.)",
+            "properties": {
+                "id": "string",
+                "tipo": "enum[SENTENCA,DESPACHO,INTERLOCUTORIA,ACORDAO,OUTRA]",
+                "data": "date",
+                "resultado": "string",
+                "resumo": "string"
+            }
+        },
+        {
+            "label": "MovimentoProcessual",
+            "key": [
+                "id"
+            ],
+            "description": "Evento de andamento do processo",
+            "properties": {
+                "id": "string",
+                "data": "date",
+                "descricao": "string",
+                "codigo_sistema": "string"
+            }
+        },
+        {
+            "label": "Credito",
+            "key": [
+                "id"
+            ],
+            "description": "Valor cobrado (parcela, obrigação específica)",
+            "properties": {
+                "id": "string",
+                "valor_principal": "float",
+                "juros_mora": "float",
+                "correcao": "float",
+                "data_vencimento": "date",
+                "status": "enum[PAGO,NAO_PAGO,PARCIAL]"
+            }
+        },
+        {
+            "label": "Tema",
+            "key": [
+                "nome"
+            ],
+            "description": "Assunto/tema jurídico do processo",
+            "properties": {
+                "nome": "string",
+                "descricao": "string"
+            }
+        }
+    ],
+    "relationships": [
+        {
+            "type": "AUTOR",
+            "from": "Processo",
+            "to": "Pessoa",
+            "description": "Pessoa que propõe a ação",
+            "properties": {}
+        },
+        {
+            "type": "REU",
+            "from": "Processo",
+            "to": "Pessoa",
+            "description": "Pessoa demandada na ação",
+            "properties": {}
+        },
+        {
+            "type": "REPRESENTADO_POR",
+            "from": "Pessoa",
+            "to": "Pessoa",
+            "description": "Parte representada por advogado",
+            "properties": {}
+        },
+        {
+            "type": "DECORRE_DE",
+            "from": "Processo",
+            "to": "Contrato",
+            "description": "Processo decorre de um contrato ou relação jurídica",
+            "properties": {}
+        },
+        {
+            "type": "TEM_OBJETO",
+            "from": "Contrato",
+            "to": "Servico",
+            "description": "Objeto (serviço/produto) contratado",
+            "properties": {}
+        },
+        {
+            "type": "TEM_PETICAO",
+            "from": "Processo",
+            "to": "Peticao",
+            "description": "Peça processual ligada ao processo",
+            "properties": {}
+        },
+        {
+            "type": "MENCIONA_ARTIGO",
+            "from": "Peticao",
+            "to": "ArtigoDeLei",
+            "description": "Petição que cita dispositivo legal",
+            "properties": {}
+        },
+        {
+            "type": "TRATA_DE",
+            "from": "Processo",
+            "to": "Tema",
+            "description": "Tema/assunto principal do processo",
+            "properties": {}
+        },
+        {
+            "type": "TEM_DECISAO",
+            "from": "Processo",
+            "to": "Decisao",
+            "description": "Decisão proferida no processo",
+            "properties": {}
+        },
+        {
+            "type": "TEM_MOVIMENTO",
+            "from": "Processo",
+            "to": "MovimentoProcessual",
+            "description": "Movimentação de andamento",
+            "properties": {}
+        },
+        {
+            "type": "COBRA",
+            "from": "Processo",
+            "to": "Credito",
+            "description": "Crédito que está sendo cobrado na ação",
+            "properties": {}
+        },
+        {
+            "type": "GERA",
+            "from": "Contrato",
+            "to": "Credito",
+            "description": "Crédito originado do contrato",
+            "properties": {}
+        }
+    ]
+}
